@@ -48,7 +48,8 @@ class Login(View):
         username = form.cleaned_data["username"]
         password = form.cleaned_data["password"]
 
-        user = authenticate(request, username=username, password=password)
+        # user = authenticate(request, username=username, password=password)
+        user = User.objects.filter(username=username, password=password).first()
         if user is None:
             LOGGER.error("Attempted login with username '%s'", username)
             form.add_error(None, "Incorrect username or password")
@@ -85,7 +86,9 @@ class Register(View):
             return render(request, "register.html", {"form": form})
 
         try:
-            user = User.objects.create_user(username=username, password=password)
+            # user = User.objects.create_user(username=username, password=password)
+            user = User(username=username, password=password)
+            user.save()
             login(request, user)
             return redirect("index")
         except IntegrityError:

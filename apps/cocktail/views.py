@@ -178,7 +178,8 @@ class RecipeDetails(View):
 
 class UpdateRecipe(LoginRequiredMixin, View):
     def get(self, request: HttpRequest, recipe_id: int):
-        recipe = get_object_or_404(Recipe, pk=recipe_id, user=request.user)
+        # recipe = get_object_or_404(Recipe, pk=recipe_id, user=request.user)
+        recipe = get_object_or_404(Recipe, pk=recipe_id)
         form = forms.RecipeForm(
             initial={
                 "title": recipe.title,
@@ -195,7 +196,8 @@ class UpdateRecipe(LoginRequiredMixin, View):
         )
 
     def post(self, request: HttpRequest, recipe_id: int):
-        recipe = get_object_or_404(Recipe, pk=recipe_id, user=request.user)
+        # recipe = get_object_or_404(Recipe, pk=recipe_id, user=request.user)
+        recipe = get_object_or_404(Recipe, pk=recipe_id)
         form = forms.RecipeForm(request.POST)
 
         if not form.is_valid():

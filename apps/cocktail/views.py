@@ -5,7 +5,8 @@ from django.contrib.auth.mixins import LoginRequiredMixin
 from django.contrib.auth.models import User
 from django.core.paginator import Paginator
 from django.db import IntegrityError
-from django.db.models import Avg
+from django.db.models import Avg, BooleanField
+from django.db.models.expressions import RawSQL
 from django.http import HttpRequest, HttpResponseBadRequest
 from django.shortcuts import render, redirect, get_object_or_404
 from django.views.generic import View
@@ -108,7 +109,14 @@ class Recipes(View):
             .order_by("-created_at")
         )
         if query:
-            recipes = recipes.filter(title__contains=query)
+            # recipes = recipes.filter(title__contains=query)
+            recipes = recipes.filter(
+                RawSQL(
+                    f"cocktail_recipe.title LIKE '%{query}%'",
+                    [],
+                    output_field=BooleanField(),
+                )
+            )
 
         return render(
             request,

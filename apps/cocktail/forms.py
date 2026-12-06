@@ -39,7 +39,7 @@ class RegistrationForm(forms.Form):
         widget=forms.PasswordInput,
         required=True,
         max_length=PASSWORD_MAX_LENGTH,
-        validators=[validate_password]
+        # validators=[validate_password]
     )
     password2 = forms.CharField(
         label="Repeat password",

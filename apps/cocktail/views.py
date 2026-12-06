@@ -1,3 +1,5 @@
+import logging
+
 from django.contrib.auth import authenticate, login, logout
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.contrib.auth.models import User
@@ -11,6 +13,7 @@ from django.views.generic import View
 from .models import Recipe, Review, Tag
 from . import forms
 
+LOGGER = logging.getLogger(__name__)
 
 class Index(View):
     def get(self, request: HttpRequest):
@@ -47,15 +50,19 @@ class Login(View):
 
         user = authenticate(request, username=username, password=password)
         if user is None:
+            LOGGER.error("Attempted login with username '%s'", username)
             form.add_error(None, "Incorrect username or password")
             return render(request, "login.html", {"form": form})
 
         login(request, user)
+        LOGGER.info("User '%s' logged in", username)
+
         return redirect("index")
 
 
 class Logout(LoginRequiredMixin, View):
     def post(self, request: HttpRequest):
+        LOGGER.info("User '%s' logged out", request.user.username)
         logout(request)
         return redirect("index")
 

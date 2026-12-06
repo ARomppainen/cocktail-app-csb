@@ -1,0 +1,12 @@
+<h3><a href="{% url 'recipe_details' recipe_id=recipe.id %}">{{recipe.title}}</a></h3>
+<p>{{recipe.ingredients | linebreaksbr}}</p>
+<p>{{recipe.instructions | linebreaksbr}}</p>
+{% if recipe.tags.all %}
+<p><span>Tags: </span>{% for tag in recipe.tags.all %}{{ tag.name }}{% if not forloop.last %}, {% endif %}{% endfor %}
+</p>
+{% endif %}
+{% if recipe.avg_rating %}
+<p><span>Rating: </span>{{recipe.avg_rating | floatformat:2}}</p>
+{% endif %}
+<p>Created by <a href="{% url 'user_details' user_id=recipe.user_id %}">{{recipe.user.username}}</a> at
+    {{recipe.created_at}}</p>

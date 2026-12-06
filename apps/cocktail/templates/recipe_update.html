@@ -1,0 +1,11 @@
+{% extends "layouts/base.html" %}
+{% block content %}
+<article>
+    <h2>Edit recipe</h2>
+    <form action="{% url 'recipe_update' recipe_id=recipe_id %}" method="post">
+        {% csrf_token %}
+        {{ form }}
+        <input type="submit" value="Submit" />
+    </form>
+</article>
+{% endblock %}

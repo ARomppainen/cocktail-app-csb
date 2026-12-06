@@ -1,0 +1,73 @@
+{% extends "layouts/base.html" %}
+{% load stars %}
+{% block content %}
+<div class="two-columns">
+    <article>
+        {% include "snippets/recipe_details.html" %}
+
+        {% if user.is_authenticated and user.id == recipe.user_id %}
+        <div class="flex-container">
+            <a href="{% url 'recipe_update' recipe_id=recipe.id %}">Edit recipe</a>
+            <form action="{ url 'recipe_delete' recipe_id=recipe.id }" method="post">
+                {% csrf_token %}
+                <input type="submit" value="Delete recipe" />
+            </form>
+        </div>
+        {% endif %}
+    </article>
+    <article>
+        <h2>Reviews</h2>
+        {% if user.is_authenticated and user.id != recipe.user_id %}
+        {% if user_review %}
+        <p>You have written the following review:</p>
+        <h3>{{user_review.title}}</h3>
+        <p>{{user_review.content | linebreaksbr}}</p>
+        <p>Rating: {% stars user_review.rating %}</p>
+        <a href="{% url 'review_update' recipe_id=recipe.id %}">Edit your review</a>
+        {% else %}
+        <a href="{% url 'review_new' recipe_id=recipe.id %}">Write a review</a>
+        {% endif %}
+        <hr />
+        {% endif %}
+
+        {% if reviews.object_list.count > 0 %}
+        <ul class="user-reviews">
+            {% for review in reviews.object_list %}
+            <li>
+                <h3>{{review.title}}</h3>
+                <p>{{review.content | linebreaksbr}}</p>
+                <p>Rating: {% stars review.rating%}</p>
+                <p>By <a href="{% url 'user_details' user_id=review.user_id %}">{{review.user.username}}</a> at
+                    {{review.created_at}}</p>
+            </li>
+            {% endfor %}
+        </ul>
+        <nav>
+            <ul class="pagination-ctrls">
+                <li><a href="?page=1">First</a></li>
+                <li>
+                    {% if reviews.has_previous %}
+                    <a href="?page={{reviews.previous_page_number}}">Prev</a>
+                    {% else %}
+                    <span>Prev</span>
+                    {% endif %}
+                </li>
+                <li><span>{{reviews.number}} / {{reviews.paginator.num_pages}}</span></li>
+                <li>
+                    {% if reviews.has_next %}
+                    <a href="?page={{reviews.next_page_number}}">Next</a>
+                    {% else %}
+                    <span>Next</span>
+                    {% endif %}
+                </li>
+                <li><a href="?page={{reviews.paginator.num_pages}}">Last</a></li>
+            </ul>
+        </nav>
+        {% endif %}
+
+        {% if reviews.object_list.count == 0 and not user_review %}
+        <p>No reviews found.</p>
+        {% endif %}
+    </article>
+</div>
+{% endblock %}

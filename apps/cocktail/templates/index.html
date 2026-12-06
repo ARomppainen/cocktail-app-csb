@@ -1,0 +1,52 @@
+{% extends "layouts/base.html" %}
+{% load stars %}
+{% block content %}
+<article>
+    <h2>Welcome to the world of cocktails!</h2>
+    <p>This is a community-driven recipe app for cocktail enthusiasts. <a href="{% url 'recipes' %}">Browse</a> our
+        collection of drinks, and discover new favorites. Whether you're a home bartender or just curious, you have come
+        to the right place!</p>
+    <p>By creating your own account, you will be able to save your own recipes, post reviews and rate drinks you've
+        tried.</p>
+</article>
+<div class="two-columns">
+    <section>
+        <h2>Latest recipes</h2>
+        {% if recipes %}
+        <ul>
+            {% for recipe in recipes %}
+            <li>
+                <article>
+                    {% include "snippets/recipe_details.html" %}
+                </article>
+            </li>
+            {% endfor %}
+        </ul>
+        {% else %}
+        <p>No recipes found</p>
+        {% endif %}
+    </section>
+    <section>
+        <h2>Latest reviews</h2>
+        {% if reviews %}
+        <ul>
+            {% for review in reviews %}
+            <li>
+                <article>
+                    <h3><a href="{% url 'recipe_details' recipe_id=review.recipe_id %}">{{review.recipe.title}}</a> -
+                        {{review.title}}</h3>
+                    <p>{{review.content | linebreaksbr}}</p>
+                    <p>Rating: {% stars review.rating %}</p>
+                    <!-- TODO: Format timestamp -->
+                    <p>By <a href="{% url 'user_details' user_id=review.user_id %}">{{review.user.username}}</a> at
+                        {{review.created_at}}</p>
+                </article>
+            </li>
+            {% endfor %}
+        </ul>
+        {% else %}
+        <p>No reviews found</p>
+        {% endif %}
+    </section>
+</div>
+{% endblock %}

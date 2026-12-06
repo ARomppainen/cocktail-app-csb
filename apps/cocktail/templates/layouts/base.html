@@ -1,0 +1,43 @@
+{% load static %}
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+    <title>Cocktail app</title>
+    <link rel="stylesheet" href="{% static 'main.css' %}">
+</head>
+
+<body>
+    <header>
+        <h1>Cocktail app</h1>
+
+        <div class="flex-container">
+            {% if user.is_authenticated %}
+            <span>Hello {{ user.get_username }}</span>
+            <form class="inline-item" action="/logout" method="post">
+                {% csrf_token %}
+                <input type="submit" value="Log out" />
+            </form>
+            {% else %}
+            <a href="{% url 'login' %}">Log in</a>
+            <a href="{% url 'register' %}">Register</a>
+            {% endif %}
+        </div>
+    </header>
+
+    <nav>
+        <ul class="main-navigation">
+            <li><a href="{% url 'index' %}">Home</a></li>
+            <li><a href="{% url 'recipes' %}">Recipes</a></li>
+            {% if user.is_authenticated %}
+            <li><a href="{% url 'recipe_new' %}">New recipe</a></li>
+            <li><a href="{% url 'user_details' user_id=user.id %}">Profile</a></li>
+            {% endif %}
+        </ul>
+    </nav>
+
+    <main>{% block content %}{% endblock %}</main>
+</body>
+
+</html>

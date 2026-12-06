@@ -1,0 +1,96 @@
+{% extends "layouts/base.html" %}
+{% load stars %}
+{% block content %}
+<div class="two-columns">
+    <article>
+        <h2>Recipes by {{user_info.username}}</h2>
+        {% if recipes.object_list.count == 0 %}
+        <p>{{user_info.username}} has not created any recipes.</p>
+        {% endif %}
+        {% if recipes.object_list.count == 1 %}
+        <p>{{user_info.username}} has created one recipe.</p>
+        {% endif %}
+        {% if recipes.object_list.count > 1 %}
+        <p>{{user_info.username}} has created {{recipes.object_list.count}} recipes.</p>
+        {% endif %}
+        {% if recipes.object_list.count > 0 %}
+        <ul>
+            {% for recipe in recipes.object_list %}
+            <li><a href="{% url 'recipe_details' recipe_id=recipe.id %}">{{recipe.title}}</a></li>
+            {% endfor %}
+        </ul>
+        <nav>
+            <ul class="pagination-ctrls">
+                <li><a href="?recipes_page=1&reviews_page={{reviews.number}}">First</a></li>
+                <li>
+                    {% if recipes.has_previous %}
+                    <a href="?recipes_page={{recipes.previous_page_number}}&reviews_page={{reviews.number}}">Prev</a>
+                    {% else %}
+                    <span>Prev</span>
+                    {% endif %}
+                </li>
+                <li><span>{{recipes.number}} / {{recipes.paginator.num_pages}}</span></li>
+                <li>
+                    {% if recipes.has_next %}
+                    <a href="?recipes_page={{recipes.next_page_number}}&reviews_page={{reviews.number}}">Next</a>
+                    {% else %}
+                    <span>Next</span>
+                    {% endif %}
+                </li>
+                <li><a href="?recipes_page={{recipes.paginator.num_pages}}&reviews_page={{reviews.number}}">Last</a>
+                </li>
+            </ul>
+        </nav>
+        {% endif %}
+    </article>
+    <article>
+        <h2>Reviews by {{user_info.username}}</h2>
+        {% if reviews.object_list.count == 0 %}
+        <p>{{user_info.username}} has not written any reviews.</p>
+        {% endif %}
+        {% if reviews.object_list.count == 1 %}
+        <p>{{user_info.username}} has written one review.</p>
+        {% endif %}
+        {% if reviews.object_list.count > 1 %}
+        <p>{{user_info.username}} has written {{reviews.object_list.count}} reviews.</p>
+        {% endif %}
+        {% if reviews.object_list.count > 0 %}
+        <ul>
+            {% for review in reviews.object_list %}
+            <li>
+                <details>
+                    <summary><a href="{% url 'recipe_details' recipe_id=review.recipe.id %}">{{review.recipe.title}}</a>
+                        - {{review.title}}
+                    </summary>
+                    <p>{{review.content}}</p>
+                    <p>Rating: {% stars review.rating %}</p>
+                </details>
+            </li>
+            {% endfor %}
+        </ul>
+        <nav>
+            <ul class="pagination-ctrls">
+                <li><a href="?recipes_page={{recipes.number}}&reviews_page=1">First</a></li>
+                <li>
+                    {% if reviews.has_previous %}
+                    <a href="?recipes_page={{recipes.number}}&reviews_page={{reviews.previous_page_number}}">Prev</a>
+                    {% else %}
+                    <span>Prev</span>
+                    {% endif %}
+                </li>
+                <li><span>{{reviews.number}} / {{reviews.paginator.num_pages}}</span></li>
+                <li>
+                    {% if reviews.has_next %}
+                    <a href="?recipes_page={{recipes.number}}&reviews_page={{reviews.next_page_number}}">Next</a>
+                    {% else %}
+                    <span>Next</span>
+                    {% endif %}
+                </li>
+                <li><a href="?recipes_page={{recipes.number}}&reviews_page={{reviews.paginator.num_pages}}">Last</a>
+                </li>
+            </ul>
+        </nav>
+        {% endif %}
+    </article>
+</div>
+{% endblock %}

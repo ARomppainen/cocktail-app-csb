@@ -1,0 +1,70 @@
+{% extends "layouts/base.html" %}
+{% block content %}
+<article>
+    <h2>Recipes</h2>
+
+    <div class="search-container">
+        <form action="/recipes" method="get">
+            <input type="text" name="query" value="{{query}}" class="search-query" maxlength="50" />
+            <input type="submit" value="Search" class="search-submit" />
+        </form>
+        <a href="/recipes" class="search-reset">Clear</a>
+    </div>
+    {% if recipes.object_list.count > 0 %}
+    <table class="search-results">
+        <thead>
+            <th scope="col">Title</th>
+            <th scole="col">Rating</th>
+            <th scope="col">Created&nbsp;by</th>
+            <th scope="col">Created&nbsp;at</th>
+            <th scope="col">Tags</th>
+        </thead>
+        <tbody>
+            {% for recipe in recipes.object_list %}
+            <tr>
+                <th scope="row"><a href="{% url 'recipe_details' recipe_id=recipe.id %}">{{recipe.title}}</a></th>
+                {% if recipe.avg_rating %}
+                <td><span class="mobile-heading">Rating: </span>{{recipe.avg_rating | floatformat:2}}</td>
+                {% else %}
+                <td></td>
+                {% endif %}
+                <td><span class="mobile-heading">Created by: </span><a
+                        href="{% url 'user_details' user_id=recipe.user_id %}">{{recipe.user.username}}</a></td>
+                <td><span class="mobile-heading">Created at: </span>{{recipe.created_at | date:"DATE_FORMAT"}}
+                </td>
+                <td><span class="mobile-heading">Tags: </span>
+                    {% if recipe.tags.all %}
+                    {% for tag in recipe.tags.all %}{{ tag.name }}{% if not forloop.last %}, {% endif %}
+                    {% endfor %}
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    <nav>
+        <ul class="pagination-ctrls">
+            <li><a href="?query={{query}}&page=1">First</a></li>
+            <li>
+                {% if recipes.has_previous %}
+                <a href="?query={{query}}&page={{recipes.previous_page_number}}">Prev</a>
+                {% else %}
+                <span>Prev</span>
+                {% endif %}
+            </li>
+            <li><span>{{recipes.number}} / {{recipes.paginator.num_pages}}</span></li>
+            <li>
+                {% if recipes.has_next %}
+                <a href="?query={{query}}&page={{recipes.next_page_number}}">Next</a>
+                {% else %}
+                <span>Next</span>
+                {% endif %}
+            </li>
+            <li><a href="?query={{query}}&page={{recipes.paginator.num_pages}}">Last</a></li>
+        </ul>
+    </nav>
+</article>
+{% else %}
+<p>No recipes found</p>
+{% endif %}
+{% endblock %}

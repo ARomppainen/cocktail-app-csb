@@ -1,6 +1,8 @@
 # Cocktail app
 
 In this application, users can share their cocktail recipes.
+Originally created for the course "Tietokannat ja web-ohjelmointi".
+Converted to use Django framework for the "Introduction to Cyber Security: MOOC" course.
 
 ## Functionality
 
@@ -12,7 +14,7 @@ In this application, users can share their cocktail recipes.
     - preparation instructions
 - User can view a list of all recipes that have been created
 - User can add one or more tags to recipes (e.g. sweet, warm, non-alcoholic)
-- User can search recipes by a keyword (free-text search)
+- User can search recipes by a title
 - User can add reviews to recipes from other users
   - The reviews are listed on the cocktail details page
   - A review includes a rating on a scale from 1 to 5
@@ -25,44 +27,6 @@ In this application, users can share their cocktail recipes.
 - Latest recipes and reviews are highlighted on the home page
 
 ## Local development environment setup
-
-### Prerequisites
-
-The application requires a sqlite database. You can create one using the following script:
-
-```
-sqlite3 database.db < schema.sql
-sqlite3 database.db < init.sql
-```
-
-The application requires a secret key for session management. You can use the following script to generate a random key:
-
-```
-export SECRET_KEY=`python3 -c 'import secrets;print(secrets.token_hex(16))'`
-```
-
-### Option 1: With Poetry
-
-The application is developed using [Poetry](https://python-poetry.org/docs/) (version 2.3.2).
-
-Install dependencies
-
-```
-poetry install
-```
-
-(Optional) Initialize the database with seed data
-```
-poetry run python src/seed.py
-```
-
-Run the application
-
-```
-poetry run flask --app src/app.py run
-```
-
-### Option 2: Without Poetry
 
 Create and activate a new virtual environment
 
@@ -77,17 +41,32 @@ Install dependencies
 pip install -r requirements.txt
 ```
 
+The application requires a secret key for session management.
+You can use the following script to generate a random key for development purposes:
+
+```
+export DJANGO_SECRET_KEY=`python3 -c 'import secrets;print(secrets.token_hex(16))'`
+```
+
+The debug flag also needs to be set to be able to serve static assets:
+```
+export DJANGO_DEBUG=1
+```
+
+The application requires a sqlite database. You can initialize it with the following commands:
+
+```
+python3 manage.py migrate
+sqlite3 db.sqlite3 < init.sql
+```
+
 (Optional) Initialize the database with seed data
 ```
-python3 src/seed.py
+python3 manage.py seed
 ```
 
 Run the application
 
 ```
-flask --app src/app.py run
+python3 manage.py runserver
 ```
-
-## Performance testing report
-
-See [the report document](./performance_testing_report.md).

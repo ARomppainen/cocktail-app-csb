@@ -1,0 +1,16 @@
+{% extends "layouts/base.html" %}
+{% block content %}
+<div class="two-columns">
+    <article>
+        {% include "snippets/recipe_details.html" %}
+    </article>
+    <article>
+        <h2>New review</h2>
+        <form action="{% url 'review_new' recipe_id=recipe_id %}" method="post">
+            {% csrf_token %}
+            {{ form }}
+            <input type="submit" value="Submit" />
+        </form>
+    </article>
+</div>
+{% endblock %}

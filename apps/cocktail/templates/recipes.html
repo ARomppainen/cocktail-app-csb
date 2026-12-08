@@ -10,7 +10,7 @@
         </form>
         <a href="/recipes" class="search-reset">Clear</a>
     </div>
-    {% if recipes.object_list.count > 0 %}
+    {% if recipes %}
     <table class="search-results">
         <thead>
             <th scope="col">Title</th>
@@ -20,7 +20,7 @@
             <th scope="col">Tags</th>
         </thead>
         <tbody>
-            {% for recipe in recipes.object_list %}
+            {% for recipe in recipes %}
             <tr>
                 <th scope="row"><a href="{% url 'recipe_details' recipe_id=recipe.id %}">{{recipe.title}}</a></th>
                 {% if recipe.avg_rating %}
@@ -42,6 +42,7 @@
             {% endfor %}
         </tbody>
     </table>
+    <!--
     <nav>
         <ul class="pagination-ctrls">
             <li><a href="?query={{query}}&page=1">First</a></li>
@@ -63,6 +64,7 @@
             <li><a href="?query={{query}}&page={{recipes.paginator.num_pages}}">Last</a></li>
         </ul>
     </nav>
+    -->
 </article>
 {% else %}
 <p>No recipes found</p>

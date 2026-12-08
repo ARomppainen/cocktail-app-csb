@@ -100,12 +100,11 @@ class Register(View):
 class Recipes(View):
     def get(self, request: HttpRequest):
         query = request.GET.get("query", "")
-        page = int(request.GET.get("page", "1"))
 
         recipes = (
-            Recipe.objects.annotate(avg_rating=Avg("review__rating"))
+            Recipe.objects
+            .annotate(avg_rating=Avg("review__rating"))
             .select_related("user")
-            .prefetch_related("tags")
             .order_by("-created_at")
         )
         if query:
@@ -122,7 +121,7 @@ class Recipes(View):
             request,
             "recipes.html",
             {
-                "recipes": Paginator(recipes, 20).page(page),
+                "recipes": recipes,
                 "query": query,
             },
         )

@@ -16,13 +16,13 @@ class LoginForm(forms.Form):
         label="Username",
         widget=forms.TextInput,
         required=True,
-        max_length=USERNAME_MAX_LENGTH,
+        # max_length=USERNAME_MAX_LENGTH,
     )
     password = forms.CharField(
         label="Password",
         widget=forms.PasswordInput,
         required=True,
-        max_length=PASSWORD_MAX_LENGTH,
+        # max_length=PASSWORD_MAX_LENGTH,
     )
 
 

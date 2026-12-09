@@ -157,7 +157,7 @@ LOGGING = {
             "level": "INFO",
             "class": "logging.FileHandler",
             "filename": f"debug-{datetime.now(timezone.utc):%Y-%m-%dT%H:%M:%S}.log",
-            "formatter": "verbose"
+            "formatter": "simple"
         }
     },
     "root": {

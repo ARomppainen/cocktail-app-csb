@@ -139,10 +139,12 @@ LOGGING = {
     "disable_existing_loggers": False,
     "formatters": {
         "verbose": {
+            # "()": "config.logging.EscapeNewlinesFormatter",
             "format": "{levelname} {asctime} {module} {process:d} {thread:d} {message}",
             "style": "{",
         },
         "simple": {
+            # "()": "config.logging.EscapeNewlinesFormatter",
             "format": "{levelname} {message}",
             "style": "{",
         },

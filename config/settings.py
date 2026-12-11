@@ -138,32 +138,22 @@ LOGGING = {
     "version": 1,
     "disable_existing_loggers": False,
     "formatters": {
-        "verbose": {
-            # "()": "config.logging.EscapeNewlinesFormatter",
-            "format": "{levelname} {asctime} {module} {process:d} {thread:d} {message}",
-            "style": "{",
-        },
         "simple": {
             # "()": "config.logging.EscapeNewlinesFormatter",
             "format": "{levelname} {message}",
             "style": "{",
-        },
+        }
     },
     "handlers": {
-        "console": {
-            "class": "logging.StreamHandler",
-            "level": "WARNING",
-            "formatter": "simple"
-        },
         "file": {
             "level": "INFO",
             "class": "logging.FileHandler",
-            "filename": f"debug-{datetime.now(timezone.utc):%Y-%m-%dT%H:%M:%S}.log",
-            "formatter": "simple"
+            "filename": f"debug-{datetime.now(timezone.utc):%Y-%m-%d}.log",
+            "formatter": "simple",
         }
     },
     "root": {
-        "handlers": ["console", "file"],
+        "handlers": ["file"],
         "level": "INFO",
     },
 }

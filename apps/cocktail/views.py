@@ -188,8 +188,7 @@ class RecipeDetails(View):
 
 class UpdateRecipe(LoginRequiredMixin, View):
     def get(self, request: HttpRequest, recipe_id: int):
-        # recipe = get_object_or_404(Recipe, pk=recipe_id, user=request.user)
-        recipe = get_object_or_404(Recipe, pk=recipe_id)
+        recipe = get_object_or_404(Recipe, pk=recipe_id, user=request.user)
         form = forms.RecipeForm(
             initial={
                 "title": recipe.title,
